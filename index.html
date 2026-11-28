@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Los Pollos Hermanos | O Melhor Frango Frito do Sudoeste</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip Link para Acessibilidade WCAG -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Barra Superior de Acessibilidade -->
+  <div class="accessibility-bar" role="region" aria-label="Barra de Acessibilidade">
+    <div class="container a11y-container">
+      <span class="a11y-label">Acessibilidade (WCAG AA/AAA):</span>
+      <div class="a11y-controls">
+        <button type="button" id="btn-theme-toggle" class="a11y-btn" aria-pressed="false" title="Alternar entre Modo Claro e Escuro">
+          <span id="theme-icon">🌙</span> <span id="theme-text">Modo Escuro</span>
+        </button>
+        <button type="button" id="btn-font-decrease" class="a11y-btn" aria-label="Diminuir tamanho da fonte" title="Diminuir Fonte">A-</button>
+        <button type="button" id="btn-font-reset" class="a11y-btn" aria-label="Restaurar tamanho da fonte" title="Fonte Padrão">A</button>
+        <button type="button" id="btn-font-increase" class="a11y-btn" aria-label="Aumentar tamanho da fonte" title="Aumentar Fonte">A+</button>
+        <button type="button" id="btn-high-contrast" class="a11y-btn" aria-pressed="false" title="Ativar Alto Contraste">
+          Alto Contraste
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho e Navegação por Seções/Abas -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="#inicio" class="brand nav-route" data-section="inicio" aria-label="Los Pollos Hermanos - Página Inicial">
+        <div class="brand-badge" aria-hidden="true">🐔</div>
+        <div class="brand-text">
+          <span class="brand-title">LOS POLLOS</span>
+          <span class="brand-subtitle">HERMANOS</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Menu Principal">
+        <ul>
+          <li><a href="#inicio" class="nav-route active" data-section="inicio">Início</a></li>
+          <li><a href="#cardapio" class="nav-route" data-section="cardapio">Cardápio Completo</a></li>
+          <li><a href="#receita" class="nav-route" data-section="receita">Nossa Receita</a></li>
+          <li><a href="#contato" class="nav-route" data-section="contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="btn-open-auth" class="btn btn-outline" aria-haspopup="dialog">
+          <span id="auth-user-label">Entrar na Conta</span>
+        </button>
+        <button type="button" id="btn-open-cart" class="btn btn-primary cart-btn" aria-label="Abrir carrinho de compras">
+          🛒 Carrinho <span id="cart-badge" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegação Mobile por Abas -->
+    <div class="mobile-nav-bar" aria-label="Navegação Rápida Mobile">
+      <button type="button" class="nav-route active" data-section="inicio">Início</button>
+      <button type="button" class="nav-route" data-section="cardapio">Cardápio</button>
+      <button type="button" class="nav-route" data-section="receita">Receita</button>
+      <button type="button" class="nav-route" data-section="contato">Contato</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         SECTION 1: INÍCIO (HERO CARROSSEL + DESTAQUES RÁPIDOS)
+         ========================================================= -->
+    <section id="section-inicio" class="page-section active" aria-label="Página Inicial">
+      <div class="hero-carousel-section">
+        <div class="carousel" id="hero-carousel">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Slide 1 -->
+            <article class="carousel-slide active" aria-hidden="false">
+              <div class="container slide-grid">
+                <div class="slide-content">
+                  <span class="pill-tag">Receita Original de Albuquerque</span>
+                  <h1>Onde algo delicioso está sempre cozinhando.</h1>
+                  <p>Frango frito crocante marinado por 24 horas com ervas e especiarias exclusivas do Novo México. Peça agora e receba quentinho na sua porta!</p>
+                  <div class="slide-cta">
+                    <button type="button" class="btn btn-primary btn-lg nav-route" data-section="cardapio">Explorar Cardápio Completo</button>
+                    <button type="button" class="btn btn-secondary btn-lg quick-add-hero" data-id="1">Pedir Balde Clássico - R$ 49,90</button>
+                  </div>
+                </div>
+                <div class="slide-media">
+                  <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=80" alt="Balde de frango frito crocante dourado servido com molhos especiais" />
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="carousel-slide" aria-hidden="true">
+              <div class="container slide-grid">
+                <div class="slide-content">
+                  <span class="pill-tag">Novo Sanduíche da Casa</span>
+                  <h1>Sanduíche Pollos Crispy & Cheddar Defumado</h1>
+                  <p>Sobrecoxa de frango empanada na hora, queijo cheddar derretido, picles artesanais, bacon e nosso lendário molho chipotle no pão brioche selado.</p>
+                  <div class="slide-cta">
+                    <button type="button" class="btn btn-primary btn-lg quick-add-hero" data-id="3">Pedir Sanduíche - R$ 32,90</button>
+                    <button type="button" class="btn btn-secondary btn-lg nav-route" data-section="cardapio">Ver Todos os Lanches</button>
+                  </div>
+                </div>
+                <div class="slide-media">
+                  <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80" alt="Sanduíche artesanal de frango crocante com queijo cheddar e molho especial" />
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="carousel-slide" aria-hidden="true">
+              <div class="container slide-grid">
+                <div class="slide-content">
+                  <span class="pill-tag">Combo Família Sudoeste</span>
+                  <h1>Balde 12 Pedaços + 2 Batatas Fritas + Root Beer</h1>
+                  <p>O banquete completo com nossas batatas fritas crocantes temperadas e refrigerantes típicos americanos bem gelados.</p>
+                  <div class="slide-cta">
+                    <button type="button" class="btn btn-primary btn-lg quick-add-hero" data-id="2">Adicionar Combo - R$ 84,90</button>
+                  </div>
+                </div>
+                <div class="slide-media">
+                  <img src="https://images.unsplash.com/photo-1513185158878-8d8c2a2a3da3?auto=format&fit=crop&w=900&q=80" alt="Combo completo com frango frito, batatas fritas crocantes e acompanhamentos" />
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Controles do Carrossel -->
+          <button type="button" class="carousel-control prev" id="carousel-prev" aria-label="Slide anterior">&#10094;</button>
+          <button type="button" class="carousel-control next" id="carousel-next" aria-label="Próximo slide">&#10095;</button>
+
+          <div class="carousel-indicators" role="tablist" aria-label="Selecionar slide">
+            <button type="button" class="indicator active" data-slide="0" aria-label="Slide 1" aria-selected="true"></button>
+            <button type="button" class="indicator" data-slide="1" aria-label="Slide 2" aria-selected="false"></button>
+            <button type="button" class="indicator" data-slide="2" aria-label="Slide 3" aria-selected="false"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vitrine de Destaques na Home -->
+      <div class="container home-featured">
+        <div class="section-header">
+          <h2>Mais Pedidos em Albuquerque</h2>
+          <p>Uma prévia dos nossos clássicos. Acesse a aba <strong>Cardápio Completo</strong> para ver todos os 14 itens!</p>
+        </div>
+        <div id="home-featured-grid" class="menu-grid"></div>
+        <div class="center-cta">
+          <button type="button" class="btn btn-primary btn-lg nav-route" data-section="cardapio">
+            Abrir Cardápio Completo (14 Itens) &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: CARDÁPIO COMPLETO (PESQUISA + ABAS + 14 ITENS)
+         ========================================================= -->
+    <section id="section-cardapio" class="page-section menu-section" aria-label="Cardápio Completo" hidden>
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-tag">Cardápio Oficial</span>
+          <h2>Escolha Seu Pedido</h2>
+          <p>Baldes de frango crocante, sanduíches artesanais, batatas fritas temperadas e refrigerantes típicos.</p>
+        </div>
+
+        <!-- Barra de Pesquisa e Abas de Categoria -->
+        <div class="menu-controls" role="search">
+          <div class="search-box">
+            <label for="menu-search" class="sr-only">Pesquisar no cardápio</label>
+            <input type="search" id="menu-search" placeholder="Buscar frango frito, sanduíche, batata frita, root beer, cola..." autocomplete="off" />
+            <span class="search-icon" aria-hidden="true">🔍</span>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Categorias do Cardápio">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="todos">Todos (14)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="baldes">Baldes & Frangos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="sanduiches">Sanduíches & Burgers</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="batatas">Batatas & Acompanhamentos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="bebidas">Refris Típicos & Sobremesas</button>
+          </div>
+        </div>
+
+        <!-- Grade de Cartões de Produtos -->
+        <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: NOSSA RECEITA & PADRÃO DE QUALIDADE
+         ========================================================= -->
+    <section id="section-receita" class="page-section info-cards-section" aria-label="Nossa Receita e Diferenciais" hidden>
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-tag">Tradição & Excelência</span>
+          <h2>O Padrão Los Pollos Hermanos</h2>
+          <p>Desde nossa primeira cozinha no Novo México, seguimos processos rigorosos para entregar o frango mais crocante e suculento do mundo.</p>
+        </div>
+
+        <div class="story-banner">
+          <div class="story-text">
+            <h3>24 Horas de Marinada Secreta</h3>
+            <p>Cada corte de frango fresco é selecionado manualmente e descansado em nossa salmoura aromática com 14 ervas, alho tostado, páprica defumada do sudoeste e especiarias exclusivas. O resultado é carne extremamente macia por dentro e uma crosta dourada irresistível por fora.</p>
+            <button type="button" class="btn btn-primary nav-route" data-section="cardapio">Experimentar Agora</button>
+          </div>
+          <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80" alt="Tiras de frango frito douradas e crocantes" />
+          </div>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="info-card">
+            <div class="info-icon" aria-hidden="true">🌿</div>
+            <h3>Temperos Selecionados</h3>
+            <p>Nossa marinada secreta combina 14 ervas e especiarias regionais preparadas diariamente para garantir sabor autêntico até o osso.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon" aria-hidden="true">🔥</div>
+            <h3>Fritura de Precisão</h3>
+            <p>Temperatura controlada grau a grau para entregar uma casquinha dourada ultra crocante sem excesso de óleo.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon" aria-hidden="true">⚡</div>
+            <h3>Entrega Expressa</h3>
+            <p>Embalagens térmicas ventiladas que mantêm a crocância das batatas fritas e do frango intacta até a sua mesa.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon" aria-hidden="true">🤝</div>
+            <h3>Hospitalidade Impecável</h3>
+            <p>Atendimento dedicado aos mínimos detalhes. Aqui, cada cliente é tratado como parte da família.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: CONTATO & UNIDADES
+         ========================================================= -->
+    <section id="section-contato" class="page-section contact-section" aria-label="Contato e Unidades" hidden>
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="pill-tag">Fale Conosco</span>
+          <h2>Dúvidas, Sugestões ou Eventos?</h2>
+          <p>Nossa equipe de atendimento em Albuquerque e filiais está pronta para ajudar com seu pedido, encomendas para festas ou feedback sobre sua experiência.</p>
+          <ul class="contact-details">
+            <li><strong>📍 Matriz Principal:</strong> 4257 Isleta Blvd SW, Albuquerque, NM</li>
+            <li><strong>📍 Filial Santa Fe:</strong> 1420 Cerrillos Rd, Santa Fe, NM</li>
+            <li><strong>📞 Central de Pedidos:</strong> (505) 555-0199</li>
+            <li><strong>🕒 Horário de Funcionamento:</strong> Todos os dias, das 10h30 às 23h00</li>
+          </ul>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <h3>Envie uma Mensagem</h3>
+          <div class="form-group">
+            <label for="contact-name">Nome Completo *</label>
+            <input type="text" id="contact-name" name="name" required placeholder="Ex: Walter White" />
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">E-mail *</label>
+            <input type="email" id="contact-email" name="email" required placeholder="seuemail@exemplo.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject">Assunto *</label>
+            <select id="contact-subject" name="subject" required>
+              <option value="">Selecione um assunto...</option>
+              <option value="pedido">Dúvida sobre Pedido</option>
+              <option value="elogio">Elogio ou Sugestão</option>
+              <option value="eventos">Encomenda para Eventos</option>
+              <option value="trabalhe">Trabalhe Conosco</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Mensagem *</label>
+            <textarea id="contact-message" name="message" rows="4" required placeholder="Escreva sua mensagem aqui..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Enviar Mensagem</button>
+          <p id="contact-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Completo -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">🐔</div>
+          <div class="brand-text">
+            <span class="brand-title">LOS POLLOS</span>
+            <span class="brand-subtitle">HERMANOS</span>
+          </div>
+        </div>
+        <p>O sabor inconfundível do frango frito artesanal do sudoeste. Qualidade, tradição e satisfação garantida em cada pedido.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Seções do Site</h4>
+        <ul>
+          <li><a href="#inicio" class="nav-route" data-section="inicio">Início</a></li>
+          <li><a href="#cardapio" class="nav-route" data-section="cardapio">Cardápio Completo</a></li>
+          <li><a href="#receita" class="nav-route" data-section="receita">Nossa Receita</a></li>
+          <li><a href="#contato" class="nav-route" data-section="contato">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Acessibilidade & Legal</h4>
+        <ul>
+          <li><a href="#main-content">Ir para o Topo</a></li>
+          <li><a href="#cardapio" class="nav-route" data-section="cardapio">Conformidade WCAG 2.1 AA/AAA</a></li>
+          <li><a href="#contato" class="nav-route" data-section="contato">Política de Privacidade</a></li>
+          <li><a href="#contato" class="nav-route" data-section="contato">Termos de Uso</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Los Pollos Hermanos Brasil. Projeto Acadêmico - Desenvolvimento de Interfaces (CEUB).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL / POP-UP: Autenticação (Entrar, Criar Conta, Esqueceu a Senha) -->
+  <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="btn-close-auth" aria-label="Fechar janela de conta">&times;</button>
+
+      <div class="auth-tabs" id="auth-mode-tabs">
+        <button type="button" class="auth-tab active" data-auth-view="login">Entrar</button>
+        <button type="button" class="auth-tab" data-auth-view="register">Criar Conta</button>
+      </div>
+
+      <!-- Formulário de Login -->
+      <form id="login-form" class="auth-form">
+        <h3 id="auth-modal-title">Bem-vindo de volta!</h3>
+        <p class="auth-desc">Entre para acompanhar seus pedidos e resgatar cupons exclusivos.</p>
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" required placeholder="cliente@polloshermanos.com" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" required placeholder="••••••••" />
+        </div>
+        <div class="form-row-between">
+          <label class="checkbox-label"><input type="checkbox" checked /> Lembrar de mim</label>
+          <button type="button" class="link-btn" id="btn-show-forgot">Esqueceu a senha?</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Entrar na Conta</button>
+      </form>
+
+      <!-- Formulário de Criar Conta -->
+      <form id="register-form" class="auth-form" hidden>
+        <h3>Crie sua Conta Pollos Club</h3>
+        <p class="auth-desc">Ganhe 15% OFF no seu primeiro balde de frango frito!</p>
+        <div class="form-group">
+          <label for="reg-name">Nome Completo</label>
+          <input type="text" id="reg-name" required placeholder="Seu nome" />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" required placeholder="seuemail@exemplo.com" />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Criar Senha (mín. 6 caracteres)</label>
+          <input type="password" id="reg-password" minlength="6" required placeholder="Crie uma senha forte" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Finalizar Cadastro</button>
+      </form>
+
+      <!-- Formulário de Recuperar Senha -->
+      <form id="forgot-form" class="auth-form" hidden>
+        <h3>Recuperar Senha</h3>
+        <p class="auth-desc">Informe seu e-mail cadastrado e enviaremos um código de redefinição.</p>
+        <div class="form-group">
+          <label for="forgot-email">E-mail Cadastrado</label>
+          <input type="email" id="forgot-email" required placeholder="seuemail@exemplo.com" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Enviar Link de Recuperação</button>
+        <button type="button" class="btn btn-outline btn-block mt-2" id="btn-back-login">Voltar para o Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DRAWER / POP-UP: Carrinho de Compras -->
+  <aside id="cart-drawer" class="cart-backdrop" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3 id="cart-title">🛒 Seu Pedido</h3>
+        <button type="button" class="modal-close" id="btn-close-cart" aria-label="Fechar carrinho">&times;</button>
+      </div>
+
+      <div id="cart-items" class="cart-items"></div>
+
+      <div class="cart-footer">
+        <div class="cart-summary-row">
+          <span>Taxa de Entrega</span>
+          <span id="cart-delivery">R$ 6,90</span>
+        </div>
+        <div class="cart-summary-row total">
+          <span>Total</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+        <button type="button" id="btn-checkout" class="btn btn-primary btn-block btn-lg">Finalizar Pedido</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Notificação Toast / Pop-up de Feedback Instantâneo -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
