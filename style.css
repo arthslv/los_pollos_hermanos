@@ -2,29 +2,31 @@
    LOS POLLOS HERMANOS - DESIGN SYSTEM & WCAG AA/AAA TOKENS
    ========================================================= */
 
+/* :root guarda as variáveis globais (cores, fontes, tamanhos) usadas em todo o site */
 :root {
-  --color-primary: #C8102E;
-  --color-primary-hover: #9E0B22;
-  --color-secondary: #F5B800;
-  --color-secondary-text: #1A1400;
-  --color-accent-blue: #0B4F6C;
+  --color-primary: #C8102E;       /* Vermelho principal da marca (abre o apetite) */
+  --color-primary-hover: #9E0B22; /* Vermelho mais escuro ao passar o mouse */
+  --color-secondary: #F5B800;     /* Amarelo dourado da identidade visual */
+  --color-secondary-text: #1A1400;/* Texto escuro para dar alto contraste sobre o amarelo */
+  --color-accent-blue: #0B4F6C;   /* Azul institucional para confiança e acessibilidade */
 
-  --bg-page: #FFFDF7;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #FFF5D6;
-  --text-main: #1C1917;
-  --text-muted: #57534E;
-  --border-color: #E7E5E4;
+  --bg-page: #FFFDF7;             /* Fundo geral claro suave */
+  --bg-surface: #FFFFFF;          /* Fundo branco dos cartões e cabeçalho */
+  --bg-subtle: #FFF5D6;           /* Fundo creme para destaques */
+  --text-main: #1C1917;           /* Cor principal dos textos */
+  --text-muted: #57534E;          /* Cor secundária para descrições */
+  --border-color: #E7E5E4;        /* Cor das bordas */
   --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.06);
   --shadow-lg: 0 14px 32px rgba(28, 25, 23, 0.14);
 
   --font-display: 'Fredoka', sans-serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
-  --base-font-size: 16px;
+  --base-font-size: 16px;         /* Variável alterada pelos botões A- / A / A+ no JS */
   --radius-md: 12px;
   --radius-lg: 20px;
 }
 
+/* MODO ESCURO: Quando o <html> recebe data-theme="dark", essas cores substituem as do :root */
 [data-theme="dark"] {
   --bg-page: #121110;
   --bg-surface: #1E1C1A;
@@ -39,6 +41,7 @@
   --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.65);
 }
 
+/* ALTO CONTRASTE WCAG AAA: Fundo preto puro e textos branco/amarelo/ciano */
 [data-contrast="high"] {
   --bg-page: #000000 !important;
   --bg-surface: #000000 !important;
@@ -52,23 +55,27 @@
   --color-secondary-text: #000000 !important;
 }
 
+/* Garante leitura máxima nos botões primários durante o Alto Contraste */
 [data-contrast="high"] .btn-primary {
   background-color: #FFFF00 !important;
   color: #000000 !important;
   border: 2px solid #FFFFFF !important;
 }
 
+/* Reset básico: zera margens padrão do navegador e facilita cálculo de largura */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* Aplica o tamanho base da fonte (que muda com A- / A+) e rolagem suave */
 html {
   font-size: var(--base-font-size);
   scroll-behavior: smooth;
 }
 
+/* Estilo base do corpo da página */
 body {
   font-family: var(--font-body);
   background-color: var(--bg-page);
@@ -80,6 +87,7 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* Faz o conteúdo principal ocupar o espaço livre e empurrar o rodapé para baixo */
 main {
   flex: 1;
 }
@@ -89,11 +97,13 @@ img {
   display: block;
 }
 
+/* ACESSIBILIDADE TECLADO: Desenha contorno amarelo ao navegar com a tecla TAB */
 :focus-visible {
   outline: 3px solid var(--color-secondary);
   outline-offset: 3px;
 }
 
+/* Esconde elementos visualmente mas mantém acessíveis para leitores de tela */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -102,6 +112,7 @@ img {
   clip: rect(0, 0, 0, 0);
 }
 
+/* Estilo do link 'Pular para o conteúdo' quando recebe foco via teclado */
 .skip-link {
   position: absolute;
   top: -50px;
@@ -119,6 +130,7 @@ img {
   top: 12px;
 }
 
+/* Centraliza o conteúdo do site com largura máxima de 1200px */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -126,7 +138,7 @@ img {
   padding: 0 20px;
 }
 
-/* Controle de Exibição por Seções */
+/* CONTROLE DE ABAS/SEÇÕES: Esconde todas as seções e mostra só a que tem '.active' */
 .page-section {
   display: none;
   animation: sectionFade 0.3s ease;
@@ -136,12 +148,13 @@ img {
   display: block;
 }
 
+/* Animação suave ao trocar de aba */
 @keyframes sectionFade {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Barra de Acessibilidade */
+/* Barra Superior de Acessibilidade */
 .accessibility-bar {
   background-color: var(--color-accent-blue);
   color: #FFFFFF;
@@ -189,7 +202,7 @@ img {
   border-color: var(--color-secondary);
 }
 
-/* Header */
+/* Cabeçalho fixo (sticky) no topo ao rolar a página */
 .site-header {
   position: sticky;
   top: 0;
@@ -208,6 +221,7 @@ img {
   gap: 16px;
 }
 
+/* Logo e Nome da Marca */
 .brand {
   display: flex;
   align-items: center;
@@ -249,6 +263,7 @@ img {
   letter-spacing: 2px;
 }
 
+/* Links de Navegação Desktop */
 .main-nav ul {
   display: flex;
   list-style: none;
@@ -279,6 +294,7 @@ img {
   color: #121110;
 }
 
+/* Menu Mobile (escondido no desktop) */
 .mobile-nav-bar {
   display: none;
   border-top: 1px solid var(--border-color);
@@ -309,7 +325,7 @@ img {
   gap: 10px;
 }
 
-/* Botões */
+/* Sistema de Botões Reutilizáveis */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -372,6 +388,7 @@ img {
   color: var(--color-primary);
 }
 
+/* Bolinha amarela com a quantidade de itens no carrinho */
 .badge {
   background: var(--color-secondary);
   color: var(--color-secondary-text);
@@ -381,7 +398,7 @@ img {
   font-weight: 800;
 }
 
-/* Carrossel Hero */
+/* Carrossel Hero da Página Inicial */
 .hero-carousel-section {
   background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-page) 100%);
   border-bottom: 1px solid var(--border-color);
@@ -394,6 +411,7 @@ img {
   padding: 48px 0 64px;
 }
 
+/* Esconde slides inativos e exibe apenas o slide com '.active' */
 .carousel-slide {
   display: none;
   animation: fadeIn 0.4s ease;
@@ -408,6 +426,7 @@ img {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Divide cada slide em 2 colunas: texto à esquerda e imagem à direita */
 .slide-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -428,6 +447,7 @@ img {
   margin-bottom: 14px;
 }
 
+/* Título fluido: adapta tamanho automaticamente entre 2rem e 3.1rem */
 .slide-content h1 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3.1rem);
@@ -458,6 +478,7 @@ img {
   box-shadow: var(--shadow-lg);
 }
 
+/* Setas laterais do carrossel */
 .carousel-control {
   position: absolute;
   top: 50%;
@@ -482,6 +503,7 @@ img {
 .carousel-control.prev { left: 16px; }
 .carousel-control.next { right: 16px; }
 
+/* Indicadores (bolinhas) na base do carrossel */
 .carousel-indicators {
   position: absolute;
   bottom: 20px;
@@ -516,7 +538,7 @@ img {
   margin-top: 36px;
 }
 
-/* Seção Cardápio */
+/* Seção Cardápio, Barra de Pesquisa e Abas */
 .menu-section {
   padding: 56px 0 72px;
 }
@@ -607,6 +629,7 @@ img {
   color: #121110;
 }
 
+/* Grade Automática de Cartões de Produtos (CSS Grid Responsivo) */
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
@@ -755,7 +778,7 @@ img {
   font-size: 0.95rem;
 }
 
-/* Contato */
+/* Seção Contato e Formulário */
 .contact-section {
   padding: 56px 0 72px;
 }
@@ -829,7 +852,7 @@ img {
   font-size: 0.92rem;
 }
 
-/* Rodapé */
+/* Rodapé Escuro em 3 Colunas */
 .site-footer {
   background: #181512;
   color: #F5F5F4;
@@ -881,7 +904,7 @@ img {
   color: #A8A29E;
 }
 
-/* Modais & Pop-ups */
+/* Modais & Pop-ups (Login e Carrinho) */
 .modal-backdrop,
 .cart-backdrop {
   position: fixed;
@@ -894,6 +917,7 @@ img {
   padding: 16px;
 }
 
+/* Garante que qualquer modal com atributo 'hidden' fique invisível */
 .modal-backdrop[hidden],
 .cart-backdrop[hidden] {
   display: none;
@@ -979,7 +1003,7 @@ img {
 
 .mt-2 { margin-top: 10px; }
 
-/* Carrinho Drawer */
+/* Painel Lateral do Carrinho (Drawer encostado à direita) */
 .cart-backdrop {
   justify-content: flex-end;
   padding: 0;
@@ -1082,7 +1106,7 @@ img {
   margin-bottom: 16px;
 }
 
-/* Toast Notifications */
+/* Pop-ups de Notificação Rápida (Toasts no canto inferior direito) */
 .toast-container {
   position: fixed;
   bottom: 24px;
@@ -1110,7 +1134,7 @@ img {
   to { transform: translateX(0); opacity: 1; }
 }
 
-/* Responsividade */
+/* RESPONSIVIDADE: Adapta colunas para celular/tablet em telas até 900px */
 @media (max-width: 900px) {
   .slide-grid, .contact-grid, .footer-grid, .story-banner {
     grid-template-columns: 1fr;
