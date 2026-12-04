@@ -1,6 +1,6 @@
 /* =========================================================
    LOS POLLOS HERMANOS - NAVEGAÇÃO POR SECTIONS, CATÁLOGO 14 ITENS,
-   CARRINHO, AUTENTICAÇÃO & ACESSIBILIDADE WCAG
+    CARRINHO, AUTENTICAÇÃO & ACESSIBILIDADE WCAG
    ========================================================= */
 
 // BANCO DE DADOS EM MEMÓRIA: Lista fixa (array de objetos) com os 14 produtos do cardápio
