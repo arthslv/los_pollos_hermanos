@@ -3,13 +3,14 @@
    CARRINHO, AUTENTICAÇÃO & ACESSIBILIDADE WCAG
    ========================================================= */
 
+// BANCO DE DADOS EM MEMÓRIA: Lista fixa (array de objetos) com os 14 produtos do cardápio
 const MENU_ITEMS = [
   // BALDES & FRANGOS
   {
     id: 1,
     name: "Balde Clássico 8 Pedaços",
     category: "baldes",
-    featured: true,
+    featured: true, // true = aparece também na vitrine da página inicial
     tag: "Mais Pedido",
     price: 49.90,
     desc: "8 pedaços selecionados de frango frito crocante na receita secreta da família + 2 molhos.",
@@ -153,14 +154,18 @@ const MENU_ITEMS = [
   }
 ];
 
+// VARIÁVEIS DE ESTADO DA APLICAÇÃO
+// Recupera carrinho e usuário salvos no navegador (localStorage) ou inicia vazio
 let cart = JSON.parse(localStorage.getItem("pollos_cart")) || [];
 let currentUser = JSON.parse(localStorage.getItem("pollos_user")) || null;
-let activeCategory = "todos";
-let searchQuery = "";
-let currentFontSize = 16;
+let activeCategory = "todos"; // Guarda a aba de categoria selecionada
+let searchQuery = "";         // Guarda o texto digitado na busca
+let currentFontSize = 16;     // Guarda o tamanho atual da fonte em pixels
 
+// Converte números (ex: 49.9) para moeda brasileira (ex: R$ 49,90)
 const formatBRL = (value) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
+// Cria um pop-up de aviso flutuante no canto da tela e remove após 3,8 segundos
 function showToast(message) {
   const container = document.getElementById("toast-container");
   const toast = document.createElement("div");
@@ -171,25 +176,29 @@ function showToast(message) {
 }
 
 // =========================================================
-// NAVEGAÇÃO POR SECTIONS (MULTI-PAGE / MULTI-SECTION)
+// NAVEGAÇÃO POR SECTIONS (TROCA DE ABAS SEM RECARREGAR)
 // =========================================================
 function navigateToSection(sectionId) {
+  // Percorre todas as seções: ativa apenas a clicada e esconde as outras
   document.querySelectorAll(".page-section").forEach((sec) => {
     const isTarget = sec.id === `section-${sectionId}`;
     sec.classList.toggle("active", isTarget);
     sec.hidden = !isTarget;
   });
 
+  // Destaca o botão ativo no menu superior e mobile
   document.querySelectorAll(".nav-route").forEach((link) => {
     link.classList.toggle("active", link.dataset.section === sectionId);
   });
 
+  // Rola suavemente para o topo da página
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // =========================================================
 // RENDERIZAÇÃO DE CARTÕES (HOME DESTAQUES + CARDÁPIO COMPLETO)
 // =========================================================
+// Monta o código HTML de um cartão individual de produto
 function createProductCardHTML(item) {
   return `
     <article class="product-card">
@@ -211,6 +220,7 @@ function createProductCardHTML(item) {
   `;
 }
 
+// Filtra só os produtos com featured: true e exibe na Home Page
 function renderFeaturedHome() {
   const container = document.getElementById("home-featured-grid");
   if (!container) return;
@@ -218,6 +228,7 @@ function renderFeaturedHome() {
   container.innerHTML = featured.map(createProductCardHTML).join("");
 }
 
+// Filtra os 14 itens pela aba selecionada + texto digitado na barra de pesquisa
 function renderMenu() {
   const grid = document.getElementById("menu-grid");
   const filtered = MENU_ITEMS.filter((item) => {
@@ -228,22 +239,26 @@ function renderMenu() {
     return matchCategory && matchSearch;
   });
 
+  // Se nada combinar com a busca, mostra aviso amigável
   if (filtered.length === 0) {
     grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 32px;">Nenhum item encontrado para "${searchQuery}". Tente outro termo!</p>`;
     return;
   }
 
+  // Transforma cada item filtrado em HTML e injeta na grade
   grid.innerHTML = filtered.map(createProductCardHTML).join("");
 }
 
 // =========================================================
-// CARRINHO DE COMPRAS
+// CARRINHO DE COMPRAS (LOCALSTORAGE + CÁLCULOS)
 // =========================================================
+// Grava o carrinho no navegador para não perder ao recarregar e atualiza a interface
 function saveCart() {
   localStorage.setItem("pollos_cart", JSON.stringify(cart));
   updateCartUI();
 }
 
+// Adiciona um produto pelo ID (ou soma +1 na quantidade se já existir)
 function addToCart(id) {
   const product = MENU_ITEMS.find((p) => p.id === id);
   if (!product) return;
@@ -258,6 +273,7 @@ function addToCart(id) {
   showToast(`🐔 "${product.name}" adicionado ao carrinho!`);
 }
 
+// Aumenta (+1) ou diminui (-1) a quantidade no carrinho; remove se zerar
 function changeQty(id, delta) {
   const idx = cart.findIndex((c) => c.id === id);
   if (idx === -1) return;
@@ -269,11 +285,13 @@ function changeQty(id, delta) {
   saveCart();
 }
 
+// Atualiza o contador do topo, desenha os itens no drawer e calcula o total
 function updateCartUI() {
   const badge = document.getElementById("cart-badge");
   const container = document.getElementById("cart-items");
   const totalEl = document.getElementById("cart-total");
 
+  // Soma a quantidade total de itens para mostrar no botão do carrinho
   const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
   badge.textContent = totalItems;
 
@@ -304,18 +322,20 @@ function updateCartUI() {
     })
     .join("");
 
+  // Soma o subtotal dos itens com a taxa fixa de entrega (R$ 6,90)
   const delivery = 6.90;
   totalEl.textContent = formatBRL(subtotal + delivery);
 }
 
 // =========================================================
-// CARROSSEL HERO
+// CARROSSEL HERO (TROCA DE SLIDES EM LOOP)
 // =========================================================
 let slideIndex = 0;
 const slides = document.querySelectorAll(".carousel-slide");
 const indicators = document.querySelectorAll(".indicator");
 
 function showSlide(index) {
+  // O operador '%' faz o carrossel voltar ao início após o último slide
   slideIndex = (index + slides.length) % slides.length;
   slides.forEach((s, i) => {
     const active = i === slideIndex;
@@ -332,6 +352,7 @@ function showSlide(index) {
 // =========================================================
 // AUTENTICAÇÃO (LOGIN, CRIAR CONTA, ESQUECEU SENHA)
 // =========================================================
+// Atualiza o texto do botão do topo com o primeiro nome do usuário logado
 function updateAuthUI() {
   const label = document.getElementById("auth-user-label");
   if (currentUser) {
@@ -341,6 +362,7 @@ function updateAuthUI() {
   }
 }
 
+// Alterna entre as 3 telas dentro do modal: 'login', 'register' ou 'forgot'
 function switchAuthView(view) {
   const loginForm = document.getElementById("login-form");
   const regForm = document.getElementById("register-form");
@@ -367,6 +389,7 @@ function initAccessibility() {
   const themeText = document.getElementById("theme-text");
   const contrastBtn = document.getElementById("btn-high-contrast");
 
+  // Alterna o atributo data-theme entre 'light' e 'dark'
   themeBtn.addEventListener("click", () => {
     const isDark = htmlEl.getAttribute("data-theme") === "dark";
     const nextTheme = isDark ? "light" : "dark";
@@ -377,6 +400,7 @@ function initAccessibility() {
     showToast(`Tema alterado para ${isDark ? "Modo Claro" : "Modo Escuro"}.`);
   });
 
+  // Liga ou desliga o atributo data-contrast="high" no <html>
   contrastBtn.addEventListener("click", () => {
     const isHigh = htmlEl.getAttribute("data-contrast") === "high";
     if (isHigh) {
@@ -390,6 +414,7 @@ function initAccessibility() {
     }
   });
 
+  // Aumenta a variável --base-font-size até no máximo 21px
   document.getElementById("btn-font-increase").addEventListener("click", () => {
     if (currentFontSize < 21) {
       currentFontSize += 1;
@@ -397,6 +422,7 @@ function initAccessibility() {
     }
   });
 
+  // Diminui a variável --base-font-size até no mínimo 13px
   document.getElementById("btn-font-decrease").addEventListener("click", () => {
     if (currentFontSize > 13) {
       currentFontSize -= 1;
@@ -404,6 +430,7 @@ function initAccessibility() {
     }
   });
 
+  // Restaura o tamanho padrão de 16px
   document.getElementById("btn-font-reset").addEventListener("click", () => {
     currentFontSize = 16;
     htmlEl.style.setProperty("--base-font-size", "16px");
@@ -411,7 +438,7 @@ function initAccessibility() {
 }
 
 // =========================================================
-// INICIALIZAÇÃO
+// INICIALIZAÇÃO: Liga todos os eventos assim que a página carrega
 // =========================================================
 document.addEventListener("DOMContentLoaded", () => {
   renderFeaturedHome();
@@ -420,7 +447,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateAuthUI();
   initAccessibility();
 
-  // Eventos de navegação entre sections
+  // Liga os cliques de navegação entre seções
   document.querySelectorAll(".nav-route").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
@@ -429,12 +456,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Pesquisa e abas do cardápio
+  // Escuta o que o usuário digita na pesquisa em tempo real
   document.getElementById("menu-search").addEventListener("input", (e) => {
     searchQuery = e.target.value;
     renderMenu();
   });
 
+  // Escuta o clique nas abas de categoria do cardápio
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach((b) => {
@@ -448,12 +476,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Botões rápidos do carrossel
+  // Botões de compra rápida dentro do carrossel
   document.querySelectorAll(".quick-add-hero").forEach((btn) => {
     btn.addEventListener("click", () => addToCart(Number(btn.dataset.id)));
   });
 
-  // Carrossel controles
+  // Controles manuais (setas/bolinhas) e troca automática do carrossel a cada 6,5s
   document.getElementById("carousel-prev").addEventListener("click", () => showSlide(slideIndex - 1));
   document.getElementById("carousel-next").addEventListener("click", () => showSlide(slideIndex + 1));
   indicators.forEach((ind) => {
@@ -461,10 +489,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   setInterval(() => showSlide(slideIndex + 1), 6500);
 
-  // Modal Auth
+  // Abertura, fechamento e envio dos formulários do Modal de Conta
   const authModal = document.getElementById("auth-modal");
   document.getElementById("btn-open-auth").addEventListener("click", () => {
     if (currentUser) {
+      // Se já estava logado, desloga e limpa o localStorage
       currentUser = null;
       localStorage.removeItem("pollos_user");
       updateAuthUI();
@@ -486,8 +515,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-show-forgot").addEventListener("click", () => switchAuthView("forgot"));
   document.getElementById("btn-back-login").addEventListener("click", () => switchAuthView("login"));
 
+  // Simula o login salvando o usuário no localStorage
   document.getElementById("login-form").addEventListener("submit", (e) => {
-    e.preventDefault();
+    e.preventDefault(); // Evita recarregar a página
     const email = document.getElementById("login-email").value.trim();
     const name = email.split("@")[0];
     currentUser = { name: name.charAt(0).toUpperCase() + name.slice(1), email };
@@ -497,6 +527,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast(`🎉 Bem-vindo de volta, ${currentUser.name}! Cupom POLLOS15 desbloqueado.`);
   });
 
+  // Simula o cadastro de nova conta salvando no localStorage
   document.getElementById("register-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("reg-name").value.trim();
@@ -508,6 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast(`🐔 Conta criada com sucesso! Bem-vindo à família, ${name}!`);
   });
 
+  // Simula o envio de e-mail de recuperação de senha
   document.getElementById("forgot-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const email = document.getElementById("forgot-email").value.trim();
@@ -515,7 +547,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast(`✉️ Link de redefinição enviado para ${email}! Verifique sua caixa de entrada.`);
   });
 
-  // Drawer Carrinho
+  // Abertura, fechamento e finalização de pedido no Drawer do Carrinho
   const cartDrawer = document.getElementById("cart-drawer");
   document.getElementById("btn-open-cart").addEventListener("click", () => {
     cartDrawer.hidden = false;
@@ -529,6 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
       showToast("Adicione itens ao carrinho antes de finalizar!");
       return;
     }
+    // Exige estar logado antes de concluir o pedido
     if (!currentUser) {
       cartDrawer.hidden = true;
       switchAuthView("login");
@@ -536,13 +569,14 @@ document.addEventListener("DOMContentLoaded", () => {
       showToast("Faça login ou crie sua conta para concluir o pedido!");
       return;
     }
+    // Limpa o carrinho após confirmar o pedido
     cart = [];
     saveCart();
     cartDrawer.hidden = true;
     showToast(`🔥 Pedido confirmado, ${currentUser.name}! Seu frango crocante já está na fritadeira!`);
   });
 
-  // Formulário de Contato
+  // Intercepta o envio do Formulário de Contato e exibe resposta na tela
   document.getElementById("contact-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("contact-name").value.trim();
