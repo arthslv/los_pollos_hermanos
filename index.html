@@ -1,29 +1,39 @@
+<!-- Define que o documento usa HTML5 moderno -->
 <!DOCTYPE html>
+<!-- Idioma em português do Brasil; data-theme="light" controla o tema padrão (claro) lido pelo CSS -->
 <html lang="pt-BR" data-theme="light">
 <head>
+  <!-- Suporte a acentos e caracteres especiais (ç, ã, é) -->
   <meta charset="UTF-8" />
+  <!-- Faz o site se adaptar ao tamanho da tela de celulares e tablets (responsividade) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Título que aparece na aba do navegador -->
   <title>Los Pollos Hermanos | O Melhor Frango Frito do Sudoeste</title>
+  <!-- Importa as fontes 'Fredoka' (títulos) e 'Plus Jakarta Sans' (textos) do Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Conecta este HTML ao arquivo de estilos style.css -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Skip Link para Acessibilidade WCAG -->
+  <!-- REQUISITO WCAG: Link invisível que aparece ao apertar TAB para pular direto para o conteúdo -->
   <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-  <!-- Barra Superior de Acessibilidade -->
+  <!-- REQUISITO DO QUADRO: Barra Superior de Acessibilidade (WCAG AA/AAA) -->
   <div class="accessibility-bar" role="region" aria-label="Barra de Acessibilidade">
     <div class="container a11y-container">
       <span class="a11y-label">Acessibilidade (WCAG AA/AAA):</span>
       <div class="a11y-controls">
+        <!-- Botão que o JS usa para alternar entre Modo Claro e Modo Escuro -->
         <button type="button" id="btn-theme-toggle" class="a11y-btn" aria-pressed="false" title="Alternar entre Modo Claro e Escuro">
           <span id="theme-icon">🌙</span> <span id="theme-text">Modo Escuro</span>
         </button>
+        <!-- Botões de controle de tamanho da fonte (A-, A, A+) ligados ao JS -->
         <button type="button" id="btn-font-decrease" class="a11y-btn" aria-label="Diminuir tamanho da fonte" title="Diminuir Fonte">A-</button>
         <button type="button" id="btn-font-reset" class="a11y-btn" aria-label="Restaurar tamanho da fonte" title="Fonte Padrão">A</button>
         <button type="button" id="btn-font-increase" class="a11y-btn" aria-label="Aumentar tamanho da fonte" title="Aumentar Fonte">A+</button>
+        <!-- Botão que ativa o tema preto e amarelo de Alto Contraste -->
         <button type="button" id="btn-high-contrast" class="a11y-btn" aria-pressed="false" title="Ativar Alto Contraste">
           Alto Contraste
         </button>
@@ -31,9 +41,10 @@
     </div>
   </div>
 
-  <!-- Cabeçalho e Navegação por Seções/Abas -->
+  <!-- CABEÇALHO FIXO NO TOPO: Logo, Menu de Abas e Botões de Conta/Carrinho -->
   <header class="site-header">
     <div class="container header-container">
+      <!-- Logo clicável que volta para a seção 'inicio' -->
       <a href="#inicio" class="brand nav-route" data-section="inicio" aria-label="Los Pollos Hermanos - Página Inicial">
         <div class="brand-badge" aria-hidden="true">🐔</div>
         <div class="brand-text">
@@ -42,6 +53,7 @@
         </div>
       </a>
 
+      <!-- Menu Principal Desktop: cada link tem data-section para o JS saber qual aba abrir -->
       <nav class="main-nav" aria-label="Menu Principal">
         <ul>
           <li><a href="#inicio" class="nav-route active" data-section="inicio">Início</a></li>
@@ -51,17 +63,20 @@
         </ul>
       </nav>
 
+      <!-- Botões de Ação no canto direito: Login/Conta e Carrinho -->
       <div class="header-actions">
+        <!-- Abre o modal de login ou faz logout se já estiver logado -->
         <button type="button" id="btn-open-auth" class="btn btn-outline" aria-haspopup="dialog">
           <span id="auth-user-label">Entrar na Conta</span>
         </button>
+        <!-- Abre o carrinho lateral; #cart-badge mostra o número de itens -->
         <button type="button" id="btn-open-cart" class="btn btn-primary cart-btn" aria-label="Abrir carrinho de compras">
           🛒 Carrinho <span id="cart-badge" class="badge">0</span>
         </button>
       </div>
     </div>
 
-    <!-- Navegação Mobile por Abas -->
+    <!-- Barra de Navegação Mobile (só aparece em telas menores que 900px) -->
     <div class="mobile-nav-bar" aria-label="Navegação Rápida Mobile">
       <button type="button" class="nav-route active" data-section="inicio">Início</button>
       <button type="button" class="nav-route" data-section="cardapio">Cardápio</button>
@@ -70,15 +85,17 @@
     </div>
   </header>
 
+  <!-- CONTEÚDO PRINCIPAL DO SITE -->
   <main id="main-content">
     <!-- =========================================================
-         SECTION 1: INÍCIO (HERO CARROSSEL + DESTAQUES RÁPIDOS)
+         SECTION 1: HOME PAGE (CARROSSEL + DESTAQUES RÁPIDOS)
          ========================================================= -->
     <section id="section-inicio" class="page-section active" aria-label="Página Inicial">
       <div class="hero-carousel-section">
+        <!-- Container principal do Carrossel -->
         <div class="carousel" id="hero-carousel">
           <div class="carousel-track" id="carousel-track">
-            <!-- Slide 1 -->
+            <!-- Slide 1 (começa visível por causa da classe 'active') -->
             <article class="carousel-slide active" aria-hidden="false">
               <div class="container slide-grid">
                 <div class="slide-content">
@@ -86,7 +103,9 @@
                   <h1>Onde algo delicioso está sempre cozinhando.</h1>
                   <p>Frango frito crocante marinado por 24 horas com ervas e especiarias exclusivas do Novo México. Peça agora e receba quentinho na sua porta!</p>
                   <div class="slide-cta">
+                    <!-- Botão que leva para a aba cardápio -->
                     <button type="button" class="btn btn-primary btn-lg nav-route" data-section="cardapio">Explorar Cardápio Completo</button>
+                    <!-- Botão que adiciona direto o item id="1" no carrinho -->
                     <button type="button" class="btn btn-secondary btn-lg quick-add-hero" data-id="1">Pedir Balde Clássico - R$ 49,90</button>
                   </div>
                 </div>
@@ -96,7 +115,7 @@
               </div>
             </article>
 
-            <!-- Slide 2 -->
+            <!-- Slide 2 (começa escondido; o JS alterna a classe 'active') -->
             <article class="carousel-slide" aria-hidden="true">
               <div class="container slide-grid">
                 <div class="slide-content">
@@ -132,10 +151,11 @@
             </article>
           </div>
 
-          <!-- Controles do Carrossel -->
-          <button type="button" class="carousel-control prev" id="carousel-prev" aria-label="Slide anterior">&#10094;</button>
-          <button type="button" class="carousel-control next" id="carousel-next" aria-label="Próximo slide">&#10095;</button>
+          <!-- Setas de navegação do Carrossel (Anterior / Próximo) -->
+          <button type="button" class="carousel-control prev" id="carousel-prev" aria-label="Slide anterior">❮</button>
+          <button type="button" class="carousel-control next" id="carousel-next" aria-label="Próximo slide">❯</button>
 
+          <!-- Bolinhas indicadoras na parte de baixo do Carrossel -->
           <div class="carousel-indicators" role="tablist" aria-label="Selecionar slide">
             <button type="button" class="indicator active" data-slide="0" aria-label="Slide 1" aria-selected="true"></button>
             <button type="button" class="indicator" data-slide="1" aria-label="Slide 2" aria-selected="false"></button>
@@ -144,7 +164,7 @@
         </div>
       </div>
 
-      <!-- Vitrine de Destaques na Home -->
+      <!-- Vitrine de Destaques na Home: o JS preenche #home-featured-grid com 4 itens -->
       <div class="container home-featured">
         <div class="section-header">
           <h2>Mais Pedidos em Albuquerque</h2>
@@ -153,7 +173,7 @@
         <div id="home-featured-grid" class="menu-grid"></div>
         <div class="center-cta">
           <button type="button" class="btn btn-primary btn-lg nav-route" data-section="cardapio">
-            Abrir Cardápio Completo (14 Itens) &rarr;
+            Abrir Cardápio Completo (14 Itens) →
           </button>
         </div>
       </div>
@@ -170,14 +190,17 @@
           <p>Baldes de frango crocante, sanduíches artesanais, batatas fritas temperadas e refrigerantes típicos.</p>
         </div>
 
-        <!-- Barra de Pesquisa e Abas de Categoria -->
+        <!-- Controles de Pesquisa e Filtro por Categoria -->
         <div class="menu-controls" role="search">
           <div class="search-box">
+            <!-- Label invisível visualmente (.sr-only) para leitores de tela -->
             <label for="menu-search" class="sr-only">Pesquisar no cardápio</label>
+            <!-- Campo de busca em tempo real lido pelo evento 'input' no JS -->
             <input type="search" id="menu-search" placeholder="Buscar frango frito, sanduíche, batata frita, root beer, cola..." autocomplete="off" />
             <span class="search-icon" aria-hidden="true">🔍</span>
           </div>
 
+          <!-- Abas de Filtro: data-category envia a categoria selecionada para o JS -->
           <div class="filter-tabs" role="tablist" aria-label="Categorias do Cardápio">
             <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="todos">Todos (14)</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="baldes">Baldes & Frangos</button>
@@ -187,13 +210,13 @@
           </div>
         </div>
 
-        <!-- Grade de Cartões de Produtos -->
+        <!-- Grade vazia que o JS preenche dinamicamente com os cartões filtrados -->
         <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- =========================================================
-         SECTION 3: NOSSA RECEITA & PADRÃO DE QUALIDADE
+         SECTION 3: NOSSA RECEITA & CARTÕES EXPLICATIVOS
          ========================================================= -->
     <section id="section-receita" class="page-section info-cards-section" aria-label="Nossa Receita e Diferenciais" hidden>
       <div class="container">
@@ -203,6 +226,7 @@
           <p>Desde nossa primeira cozinha no Novo México, seguimos processos rigorosos para entregar o frango mais crocante e suculento do mundo.</p>
         </div>
 
+        <!-- Banner explicativo sobre o preparo -->
         <div class="story-banner">
           <div class="story-text">
             <h3>24 Horas de Marinada Secreta</h3>
@@ -214,6 +238,7 @@
           </div>
         </div>
 
+        <!-- REQUISITO DO PDF: Grade com 4 Cartões Explicativos -->
         <div class="info-cards-grid">
           <article class="info-card">
             <div class="info-icon" aria-hidden="true">🌿</div>
@@ -243,10 +268,11 @@
     </section>
 
     <!-- =========================================================
-         SECTION 4: CONTATO & UNIDADES
+         SECTION 4: CONTATO & FORMULÁRIO
          ========================================================= -->
     <section id="section-contato" class="page-section contact-section" aria-label="Contato e Unidades" hidden>
       <div class="container contact-grid">
+        <!-- Coluna 1: Informações das unidades -->
         <div class="contact-info">
           <span class="pill-tag">Fale Conosco</span>
           <h2>Dúvidas, Sugestões ou Eventos?</h2>
@@ -259,6 +285,7 @@
           </ul>
         </div>
 
+        <!-- Coluna 2: Formulário interceptado pelo JS no evento 'submit' -->
         <form id="contact-form" class="contact-form" novalidate>
           <h3>Envie uma Mensagem</h3>
           <div class="form-group">
@@ -288,15 +315,17 @@
           </div>
 
           <button type="submit" class="btn btn-primary btn-block">Enviar Mensagem</button>
+          <!-- Texto de confirmação preenchido pelo JS após o envio -->
           <p id="contact-feedback" class="form-feedback" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- Rodapé Completo -->
+  <!-- REQUISITO DO QUADRO E PDF: Rodapé Completo em 3 Colunas -->
   <footer class="site-footer">
     <div class="container footer-grid">
+      <!-- Coluna 1: Marca e resumo -->
       <div class="footer-brand">
         <div class="brand">
           <div class="brand-badge" aria-hidden="true">🐔</div>
@@ -308,6 +337,7 @@
         <p>O sabor inconfundível do frango frito artesanal do sudoeste. Qualidade, tradição e satisfação garantida em cada pedido.</p>
       </div>
 
+      <!-- Coluna 2: Atalhos para navegar pelas seções -->
       <div class="footer-links">
         <h4>Seções do Site</h4>
         <ul>
@@ -318,6 +348,7 @@
         </ul>
       </div>
 
+      <!-- Coluna 3: Links de acessibilidade e institucional -->
       <div class="footer-links">
         <h4>Acessibilidade & Legal</h4>
         <ul>
@@ -328,24 +359,27 @@
         </ul>
       </div>
     </div>
+    <!-- Barra final de direitos autorais e disciplina -->
     <div class="footer-bottom">
       <div class="container">
-        <p>&copy; 2026 Los Pollos Hermanos Brasil. Projeto Acadêmico - Desenvolvimento de Interfaces (CEUB).</p>
+        <p>© 2026 Los Pollos Hermanos Brasil. Projeto Acadêmico - Desenvolvimento de Interfaces (CEUB).</p>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL / POP-UP: Autenticação (Entrar, Criar Conta, Esqueceu a Senha) -->
+  <!-- REQUISITO DO QUADRO: Pop-up / Modal de Login (Entrar + Criar Conta + Esqueceu Senha) -->
   <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
     <div class="modal-box">
-      <button type="button" class="modal-close" id="btn-close-auth" aria-label="Fechar janela de conta">&times;</button>
+      <!-- Botão 'X' para fechar o pop-up -->
+      <button type="button" class="modal-close" id="btn-close-auth" aria-label="Fechar janela de conta">×</button>
 
+      <!-- Abas superiores para alternar entre Login e Criar Conta -->
       <div class="auth-tabs" id="auth-mode-tabs">
         <button type="button" class="auth-tab active" data-auth-view="login">Entrar</button>
         <button type="button" class="auth-tab" data-auth-view="register">Criar Conta</button>
       </div>
 
-      <!-- Formulário de Login -->
+      <!-- Tela 1: Formulário de Login -->
       <form id="login-form" class="auth-form">
         <h3 id="auth-modal-title">Bem-vindo de volta!</h3>
         <p class="auth-desc">Entre para acompanhar seus pedidos e resgatar cupons exclusivos.</p>
@@ -359,12 +393,13 @@
         </div>
         <div class="form-row-between">
           <label class="checkbox-label"><input type="checkbox" checked /> Lembrar de mim</label>
+          <!-- Botão que troca o modal para a tela de 'Esqueceu a senha?' -->
           <button type="button" class="link-btn" id="btn-show-forgot">Esqueceu a senha?</button>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Entrar na Conta</button>
       </form>
 
-      <!-- Formulário de Criar Conta -->
+      <!-- Tela 2: Formulário de Criar Conta (começa escondido com 'hidden') -->
       <form id="register-form" class="auth-form" hidden>
         <h3>Crie sua Conta Pollos Club</h3>
         <p class="auth-desc">Ganhe 15% OFF no seu primeiro balde de frango frito!</p>
@@ -383,7 +418,7 @@
         <button type="submit" class="btn btn-primary btn-block">Finalizar Cadastro</button>
       </form>
 
-      <!-- Formulário de Recuperar Senha -->
+      <!-- Tela 3: Formulário de Recuperar Senha (começa escondido com 'hidden') -->
       <form id="forgot-form" class="auth-form" hidden>
         <h3>Recuperar Senha</h3>
         <p class="auth-desc">Informe seu e-mail cadastrado e enviaremos um código de redefinição.</p>
@@ -392,21 +427,24 @@
           <input type="email" id="forgot-email" required placeholder="seuemail@exemplo.com" />
         </div>
         <button type="submit" class="btn btn-primary btn-block">Enviar Link de Recuperação</button>
+        <!-- Botão para voltar para a tela de Login -->
         <button type="button" class="btn btn-outline btn-block mt-2" id="btn-back-login">Voltar para o Login</button>
       </form>
     </div>
   </div>
 
-  <!-- DRAWER / POP-UP: Carrinho de Compras -->
+  <!-- PAINEL LATERAL (DRAWER): Carrinho de Compras -->
   <aside id="cart-drawer" class="cart-backdrop" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
     <div class="cart-panel">
       <div class="cart-header">
         <h3 id="cart-title">🛒 Seu Pedido</h3>
-        <button type="button" class="modal-close" id="btn-close-cart" aria-label="Fechar carrinho">&times;</button>
+        <button type="button" class="modal-close" id="btn-close-cart" aria-label="Fechar carrinho">×</button>
       </div>
 
+      <!-- Lista dinâmica onde o JS desenha cada item adicionado -->
       <div id="cart-items" class="cart-items"></div>
 
+      <!-- Rodapé do carrinho com taxa de entrega, total e botão de finalizar -->
       <div class="cart-footer">
         <div class="cart-summary-row">
           <span>Taxa de Entrega</span>
@@ -421,9 +459,10 @@
     </div>
   </aside>
 
-  <!-- Notificação Toast / Pop-up de Feedback Instantâneo -->
+  <!-- Container onde o JS injeta os pop-ups de aviso rápido (Toasts) -->
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
+  <!-- Conecta este HTML ao arquivo de lógica script.js -->
   <script src="script.js"></script>
 </body>
 </html>
