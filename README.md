@@ -1,4 +1,4 @@
-# Los Pollos Hermanos — E-commerce & Delivery Temático
+ # Los Pollos Hermanos — E-commerce & Delivery Temático
 
 Aplicação web front-end inspirada no universo de **Los Pollos Hermanos**, desenvolvida como um e-commerce/delivery temático de frango frito, sanduíches, acompanhamentos e bebidas, com foco em **UI/UX**, **acessibilidade (WCAG 2.1 AA/AAA)**, **navegação por seções** e **JavaScript puro**.
 
